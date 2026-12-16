@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KandagaGARUT - Wisata, Kuliner, Budaya, Sejarah &amp; </title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #form-trip{max-width:640px;margin:0 auto;padding:24px;background:#fff;color:#222;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.12);text-align:left;box-sizing:border-box}
+    #form-trip *{box-sizing:border-box}
+    #form-trip [hidden]{display:none!important}
+    #form-trip .ft-isian{display:block;margin-bottom:14px;font-weight:600}
+    #form-trip .ft-isian input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #bbb;border-radius:8px;font:inherit;font-weight:400}
+    #form-trip fieldset{min-width:0;margin:0 0 14px;padding:10px 14px;border:1px solid #ddd;border-radius:10px}
+    #form-trip legend{font-weight:600;padding:0 6px}
+    #form-trip .ft-opsi{display:inline-flex;align-items:flex-start;gap:8px;margin:4px 20px 4px 0;cursor:pointer}
+    #form-trip .ft-tempat{margin-bottom:18px}
+    #form-trip .ft-tempat .peta{display:block;width:100%;height:220px;margin:8px 0;border:0;border-radius:8px}
+    #form-trip .ft-kirim{width:100%;padding:12px;border:0;border-radius:8px;background:#1f6f4a;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+    #ft-hasil{margin-top:16px;padding:14px;border-radius:8px;background:#e8f5ee;white-space:pre-line}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="bar">
+      <a class="logo" href="#home">Kandaga<span>GARUT</span></a>
+      <nav>
+        <a href="#home">Beranda</a>
+        <a href="#wisata">Wisata</a>
+        <a href="#kuliner">Kuliner</a>
+        <a href="#budaya">Budaya</a>
+        <a href="#sejarah">Sejarah</a>
+
+      </nav>
+      <div class="musik">
+        <button type="button" id="tombol-musik" class="tombol-musik" aria-label="Nyalakan musik" aria-pressed="false" title="Nyalakan musik">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9v6h4l5 5V4L7 9H3z" fill="currentColor"/>
+            <g class="gelombang" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+            </g>
+            <path class="silang" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <audio id="lagu-latar" loop preload="none">
+          <source src="mp3/lagusunda.mp3" type="audio/mpeg">
+          <source src="mp3/lagusunda.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- BERANDA -->
+    <section class="halaman" id="home">
+      <!-- VIDEO HERO -->
+      <div class="hero">
+        <!-- VIDEO -->
+        <video autoplay loop muted playsinline class="video-latar">
+          <source src="mp4/GARUT.mp4" type="video/mp4">
+          Browser Anda tidak mendukung tag video.
+        </video>
+
+
+        <div class="hero-content">
+          <h1>Selamat Datang di <span>KandagaGARUT</span></h1>
+          <p>Jelajahi wisata, kuliner, budaya, sejarah, dan kearifan lokal Kabupaten Garut dalam satu tempat.</p>
+          <a class="tombol" href="#wisata">Mulai Menjelajah</a>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="band-isi">
+          <h2 class="judul">Tentang KandagaGARUT</h2>
+          <div class="tentang-grid">
+            <div>
+              <p>KandagaGARUT adalah website yang mengajak Anda mengenal Kabupaten Garut lebih dekat. Di sini tersaji informasi tentang wisata alam, kuliner khas, budaya, sejarah, dan kearifan lokal yang menjadi kekayaan Tanah Pasundan. Semoga website ini membantu Anda merencanakan perjalanan sekaligus menumbuhkan rasa bangga terhadap Garut.</p>
+              <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Kota+Garut" target="_blank" rel="noopener">
+                <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt class="icon-small"> Buka Kota Garut di Google Maps
+              </a>
+            </div>
+            <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Kota Garut" src="https://www.google.com/maps?q=Kota+Garut,+Jawa+Barat&amp;output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM RENCANA TRIP -->
+      <div class="band">
+        <div class="band-isi">
+          <h2 class="judul">Rencanakan Trip Anda</h2>
+          <form id="form-trip">
+          <label class="ft-isian">Nama
+            <input type="text" name="nama" autocomplete="name" required>
+          </label>
+          <label class="ft-isian">Asal
+            <input type="text" name="asal" placeholder="Contoh: Bandung" required>
+          </label>
+          <label class="ft-isian">No. Telepon
+            <input type="tel" name="telepon" autocomplete="tel" pattern="[0-9+ \-]{8,20}" title="Isi 8-20 karakter: angka, spasi, + atau -" placeholder="08xxxxxxxxxx" required>
+          </label>
+          <label class="ft-isian">Perjalanan trip berapa hari?
+            <input type="number" name="hari" min="1" max="30" step="1" required>
+          </label>
+
+          <fieldset>
+            <legend>Penginapan</legend>
+            <label class="ft-opsi"><input type="radio" name="jenis" value="Hotel" required> Hotel</label>
+            <label class="ft-opsi"><input type="radio" name="jenis" value="Vila"> Vila</label>
+          </fieldset>
+
+          <fieldset class="ft-pilihan" data-jenis="Hotel" hidden disabled>
+            <legend>Pilih hotel</legend>
+            <div class="ft-tempat">
+              <label class="ft-opsi"><input type="radio" name="penginapan" value="Kampung Sumber Alam" required> <span><strong>1. Kampung Sumber Alam</strong><br>Cipanas, Tarogong Kaler, Garut</span></label>
+              <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Kampung Sumber Alam" src="https://www.google.com/maps?q=Kampung+Sumber+Alam+Cipanas+Garut&amp;output=embed"></iframe>
+              <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Kampung+Sumber+Alam+Cipanas+Garut" target="_blank" rel="noopener">
+                <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="" class="icon-small"> Buka di Google Maps
+              </a>
+            </div>
+            <div class="ft-tempat">
+              <label class="ft-opsi"><input type="radio" name="penginapan" value="Fave Hotel Garut" required> <span><strong>2. Fave Hotel Garut</strong><br>Jalan Cimanuk No. 338, Tarogong Kidul, Garut</span></label>
+              <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Fave Hotel Garut" src="https://www.google.com/maps?q=favehotel+Cimanuk+Garut&amp;output=embed"></iframe>
+              <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=favehotel+Cimanuk+Garut" target="_blank" rel="noopener">
+                <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="" class="icon-small"> Buka di Google Maps
+              </a>
+            </div>
+          </fieldset>
+
+          <fieldset class="ft-pilihan" data-jenis="Vila" hidden disabled>
+            <legend>Pilih vila</legend>
+            <div class="ft-tempat">
+              <label class="ft-opsi"><input type="radio" name="penginapan" value="Vila Kulawarga" required> <span><strong>Vila Kulawarga</strong><br>Jalan Rancabango, Garut</span></label>
+              <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Vila Kulawarga" src="https://www.google.com/maps?q=Villa+Kulawarga+Jalan+Rancabango+Garut&amp;output=embed"></iframe>
+              <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Kulawarga+Jalan+Rancabango+Garut" target="_blank" rel="noopener">
+                <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="" class="icon-small"> Buka di Google Maps
+              </a>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Apakah Anda membutuhkan guide?</legend>
+            <label class="ft-opsi"><input type="radio" name="guide" value="Membutuhkan" required> Membutuhkan</label>
+            <label class="ft-opsi"><input type="radio" name="guide" value="Tidak membutuhkan"> Tidak membutuhkan</label>
+          </fieldset>
+          <fieldset>
+            <legend>Apakah Anda membutuhkan mobil penjemputan ke penginapan?</legend>
+            <label class="ft-opsi"><input type="radio" name="jemput" value="Membutuhkan" required> Membutuhkan</label>
+            <label class="ft-opsi"><input type="radio" name="jemput" value="Tidak membutuhkan"> Tidak membutuhkan</label>
+          </fieldset>
+
+          <button type="submit" class="ft-kirim">Kirim</button>
+          <div id="ft-hasil" role="status" hidden></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="konten"></div>
+    </section>
+
+    <!-- DAFTAR WISATA -->
+    <section class="halaman" id="wisata">
+      <h2 class="judul">Wisata</h2>
+      <p class="sub">Destinasi alam dan rekreasi terbaik di Kabupaten Garut</p>
+
+      <!-- PETA DI ATAS KARTU WISATA -->
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Wisata Garut" src="https://www.google.com/maps?q=wisata+Garut&amp;output=embed" style="margin-bottom: 30px;"></iframe>
+
+      <div class="grid">
+       
+        <a class="kartu" href="#wisata-pemandian">
+          <div class="foto">
+            <img src="Pemandian/cipanas.jpg"> </div>
+          <div class="teks"><h3>Pemandian Air Panas di Garut</h3><p>Dari Cipanas hingga Darajat, deretan pemandian air panas alami di berbagai penjuru Garut.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+        
+        <a class="kartu" href="#wisata-gunung">
+          <div class="foto">
+            <img src="Gunung/gunung.jpg"> </div>
+          <div class="teks"><h3>Gunung-gunung di Garut</h3><p>Deretan gunung di Garut, dari Papandayan hingga gunung lain untuk pendakian dan wisata alam.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+        
+        <a class="kartu" href="#wisata-curug">
+          <div class="foto">
+            <img src="Curug/curug.jpg"> </div>
+          <div class="teks"><h3>Curug di Garut</h3><p>Air terjun dengan suasana sejuk dan pemandangan hijau yang tersebar di berbagai wilayah Garut.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+        
+        <a class="kartu" href="#wisata-pantai">
+          <div class="foto">
+            <img src="Pantai/pantai.jpg"> </div>
+          <div class="teks"><h3>Pantai &amp; Laut Garut Selatan</h3><p>Pantai-pantai di pesisir selatan Garut dengan ombak Samudra Hindia dan panorama yang menawan.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+        <!-- DAFTAR KULINER -->
+    <section class="halaman" id="kuliner">
+      <h2 class="judul">Kuliner</h2>
+      <p class="sub">Cita rasa khas Garut yang wajib dicicipi</p>
+
+      <!-- PETA DI ATAS KARTU WISATA -->
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Wisata Garut" src="https://www.google.com/maps?q=wisata+Garut&amp;output=embed" style="margin-bottom: 30px;"></iframe>
+   
+      <div class="grid">
+        <!-- JANGAN LUPA GANTI JADI class="kartu" -->
+        <a class="kartu" href="#kuliner-dodol">
+          <div class="foto">
+            <img src="Kuliner/dodol.jpg"> </div>
+          <div class="teks"><h3>Dodol Garut</h3><p>Camilan manis legit dari ketan, gula, dan santan yang menjadi oleh-oleh utama Garut.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+        <a class="kartu" href="#kuliner-chocodot">
+         <div class="foto">
+            <img src="Kuliner/cocodot.jpg"> </div>
+          <div class="teks"><h3>Chocodot</h3><p>Dodol berbalut cokelat, oleh-oleh modern yang digemari wisatawan.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+        <a class="kartu" href="#kuliner-sate-domba">
+         <div class="foto">
+            <img src="Kuliner/sate.jpg"> </div>
+          <div class="teks"><h3>Sate Domba Garut</h3><p>Sate daging domba muda yang empuk dengan bumbu khas.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+        <a class="kartu" href="#kuliner-kuliner-lain">
+          <div class="foto">
+            <img src="Kuliner/kuliner khas.jpg"> </div>
+          <div class="teks"><h3>Kuliner Khas Lainnya</h3><p>Jajanan dan masakan khas lain yang layak dicoba saat berkunjung ke Garut.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- DETAIL KULINER: DODOL -->
+    <section class="halaman" id="kuliner-dodol">
+      <a class="kembali" href="#kuliner">&larr; Kembali ke Kuliner</a>
+      <h2 class="judul">Dodol Garut</h2>
+      <div class="foto besar"><i style="background-image:url('Kuliner/dodol.jpg')"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Dodol Garut adalah ikon kuliner yang sudah terkenal hingga mancanegara. Terbuat dari bahan-bahan alami seperti ketan, gula, dan santan, dodol ini memiliki tekstur yang legit dan rasa manis yang pas.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Dodol Garut" src="https://www.google.com/maps?q=Toko+Dodol+Garut&amp;output=embed"></iframe>
+      <h3 class="bagian">Rekomendasi Toko Dodol</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Dodol Picnic</span>
+            <i style="background-image:url('Kuliner/dodol.jpg')"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Dodol Picnic</h4>
+            <p>Merek dodol legendaris asal Garut yang masih bertahan sampai sekarang.</p>
+            <p>Lokasi: Garut</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Dodol+Picnic+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Sumber Rejeki SBR</span>
+            <i style="background-image:url(Kuliner/SBR.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Sumber Rejeki SBR</h4>
+            <p>Toko oleh-oleh dengan banyak pilihan varian dodol.</p>
+            <p>Lokasi: Jalan Otto Iskandardinata No. 251, Tarogong</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Sumber+Rejeki+SBR+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Oleh-Oleh Khas Garut Mitra</span>
+            <i style="background-image:url(Kuliner/mitraGRT.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Oleh-Oleh Khas Garut Mitra</h4>
+            <p>Toko oleh-oleh yang menyediakan dodol khas Garut.</p>
+            <p>Lokasi: Jalan Otista No. 70</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Oleh-Oleh+Khas+Garut+Mitra" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL KULINER: CHOC0DOT -->
+    <section class="halaman" id="kuliner-chocodot">
+      <a class="kembali" href="#kuliner">&larr; Kembali ke Kuliner</a>
+      <h2 class="judul">Chocodot</h2>
+      <div class="foto besar"><i style="background-image:url(Kuliner/cocodot.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Chocodot adalah inovasi kuliner khas Garut yang memadukan dodol tradisional dengan balutan cokelat modern. Camilan ini menjadi salah satu oleh-oleh favorit wisatawan karena rasanya yang unik dan kemasannya yang menarik.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Chocodot" src="https://www.google.com/maps?q=Chocodot+Garut&amp;output=embed"></iframe>
+      <h3 class="bagian">Rekomendasi Gerai Chocodot</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto D’Jieun Tjoklat</span>
+            <i style="background-image:url(Kuliner/djien.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>D’Jieun Tjoklat</h4>
+            <p>Galeri Chocodot dengan aneka cokelat isi dodol.</p>
+            <p>Lokasi: Jalan Otista No. 2, Tarogong</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=D%E2%80%99Jieun+Tjoklat+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Gedoeng Cokelat Chocodot</span>
+            <i style="background-image:url(Kuliner/gdchoco.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Gedoeng Cokelat Chocodot</h4>
+            <p>Galeri Chocodot untuk berburu oleh-oleh cokelat.</p>
+            <p>Lokasi: Jalan Siliwangi No. 6, Garut</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Gedoeng+Cokelat+Chocodot+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Chocodot Campernik</span>
+            <i style="background-image:url(Kuliner/Campernik.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Chocodot Campernik</h4>
+            <p>Gerai Chocodot di kawasan Jalan Raya Kubang.</p>
+            <p>Lokasi: Jalan Raya Kubang No. 100, Garut</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Chocodot+Campernik+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL KULINER: SATE DOMBA -->
+    <section class="halaman" id="kuliner-sate-domba">
+      <a class="kembali" href="#kuliner">&larr; Kembali ke Kuliner</a>
+      <h2 class="judul">Sate Domba Garut</h2>
+      <div class="foto besar"><i style="background-image:url(Kuliner/sate.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Sate Domba Garut terkenal dengan dagingnya yang empuk dan tidak berbau prengus. Bumbu kacang yang khas dan aroma bakaran arang membuat sate ini wajib dicoba saat berkunjung ke Garut.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Sate Domba Garut" src="https://www.google.com/maps?q=Sate+Domba+Garut&amp;output=embed"></iframe>
+      <h3 class="bagian">Rekomendasi Tempat Makan Sate</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Raja Sate Khas Garut</span>
+            <i style="background-image:url(Kuliner/rajasate.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Raja Sate Khas Garut</h4>
+            <p>Rumah makan dengan sajian sate khas Garut.</p>
+            <p>Lokasi: Jalan Otista No. 360, Tarogong Kaler</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Raja+Sate+Khas+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Sate H M Harris 2</span>
+            <i style="background-image:url(Kuliner/sateharis.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Sate H M Harris 2</h4>
+            <p>Warung sate dan gule yang cukup dikenal di Garut.</p>
+            <p>Lokasi: Jalan Merdeka, Tarogong Kidul</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Sate+H+M+Harris+2+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Domba House Lasminingrat</span>
+            <i style="background-image:url(Kuliner/lasminingrat.png)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Domba House Lasminingrat</h4>
+            <p>Tempat makan dengan menu olahan domba.</p>
+            <p>Lokasi: Tarogong Kidul</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Domba+House+Lasminingrat+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Sate Matuh</span>
+            <i style="background-image:url(Kuliner/matuh.png)"></i>
+          </div>
+          <span class="no">4</span>
+          <div class="tempat-teks">
+            <h4>Sate Matuh</h4>
+            <p>Pilihan tempat menikmati sate di pusat Garut.</p>
+            <p>Lokasi: Garut Kota</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Sate+Matuh+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL KULINER: LAINNYA -->
+    <section class="halaman" id="kuliner-kuliner-lain">
+      <a class="kembali" href="#kuliner">&larr; Kembali ke Kuliner</a>
+      <h2 class="judul">Kuliner Khas Lainnya</h2>
+      <div class="foto besar"><i style="background-image:url(Kuliner/kuliner\ khas.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Selain Dodol dan Sate Domba, Garut masih memiliki banyak kuliner khas lainnya seperti Surabi, Nasi Timbel, dan berbagai jajanan pasar tradisional yang menggugah selera.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Kuliner Garut" src="https://www.google.com/maps?q=Kuliner+Garut&amp;output=embed"></iframe>
+      <h3 class="bagian">Rekomendasi Kuliner Lainnya</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Es Goyobod Ude</span>
+            <i style="background-image:url(Kuliner/goyobod.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Es Goyobod Ude</h4>
+            <p>Es berisi goyobod, kelapa muda, alpukat, dan tape dengan santan serta gula merah.</p>
+            <p>Lokasi: Jalan Ciledug, Garut Kota</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Es+Goyobod+Ude+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Soto H Achri</span>
+            <i style="background-image:url(Kuliner/soto.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Soto H Achri</h4>
+            <p>Soto daging sapi legendaris yang berdiri sejak 1943.</p>
+            <p>Lokasi: Garut</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Soto+H+Achri+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Kue Balok Maranti</span>
+            <i style="background-image:url(Kuliner/kuebalok.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Kue Balok Maranti</h4>
+            <p>Kue balok yang sudah ada sejak 1942, tersedia rasa original dan cokelat.</p>
+            <p>Lokasi: Garut</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Kue+Balok+Maranti+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Surabi Papandayan</span>
+            <i style="background-image:url(Kuliner/surabi.jpg)"></i>
+          </div>
+          <span class="no">4</span>
+          <div class="tempat-teks">
+            <h4>Surabi Papandayan</h4>
+            <p>Surabi legendaris sejak 1960, cocok untuk sarapan.</p>
+            <p>Lokasi: Garut</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Surabi+Papandayan+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAFTAR BUDAYA -->
+    <section class="halaman" id="budaya">
+      <h2 class="judul">Budaya</h2>
+      <p class="sub">Kesenian dan tradisi yang hidup di tanah Garut</p>
+
+      <!-- PETA DI ATAS KARTU WISATA -->
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Wisata Garut" src="https://www.google.com/maps?q=wisata+Garut&amp;output=embed" style="margin-bottom: 30px;"></iframe>
+      <div class="grid">
+
+        <a class="kartu" href="#budaya-domba">
+          <div class="foto"><i style="background-image:url(Budaya/domba.jpg)"></i></div>
+          <div class="teks"><h3>Ketangkasan Domba Garut</h3><p>Seni ketangkasan domba khas Garut yang sudah berlangsung turun-temurun.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+        <a class="kartu" href="#budaya-batik">
+          <div class="foto"><i style="background-image:url('Budaya/batgar.jpg')"></i></div>
+          <div class="teks"><h3>Batik Garutan</h3><p>Batik dengan warna lembut dan motif khas Garut.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+        <a class="kartu" href="#budaya-seni-sunda">
+          <div class="foto"><i style="background-image:url('Budaya/senisun.jpg')"></i></div>
+          <div class="teks"><h3>Seni Tradisional Sunda</h3><p>Tari, musik, dan seni pertunjukan yang masih dilestarikan masyarakat Garut.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- DETAIL BUDAYA: DOMBA -->
+    <section class="halaman" id="budaya-domba">
+      <a class="kembali" href="#budaya">&larr; Kembali ke Budaya</a>
+      <h2 class="judul">Ketangkasan Domba Garut</h2>
+      <div class="foto besar"><i style="background-image:url(Budaya/domba.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Ketangkasan Domba Garut adalah seni tradisional yang mempertemukan dua ekor domba jantan untuk menguji ketangkasan. Tradisi ini bukan sekadar adu fisik, melainkan bagian dari pelestarian budaya Sunda yang sudah ada sejak lama.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Ketangkasan Domba" src="https://www.google.com/maps?q=Ketangkasan+Domba+Garut&amp;output=embed"></iframe>
+      <h3 class="bagian">Arena Ketangkasan Domba</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Lapang Kontes Domba Rancabango</span>
+            <i style="background-image:url(Budaya/LP.RANCABANGO.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Lapang Kontes Domba Rancabango</h4>
+            <p>Arena kontes ketangkasan domba. Cek jadwal sebelum datang.</p>
+            <p>Lokasi: Rancabango, Tarogong Kaler</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Lapang+Kontes+Domba+Rancabango+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Pamidangan Domba Leles</span>
+            <i style="background-image:url(Budaya/LP.LELES.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Pamidangan Domba Leles</h4>
+            <p>Arena ketangkasan domba di wilayah Leles. Cek jadwal sebelum datang.</p>
+            <p>Lokasi: Ciburial, Leles</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Pamidangan+Domba+Leles+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Lapangan Domba Cikajang</span>
+            <i style="background-image:url(Budaya/LP.CIKAJANG.jpg)"></i>
+          </div>
+          <span class="no">4</span>
+          <div class="tempat-teks">
+            <h4>Lapangan Domba Cikajang</h4>
+            <p>Arena ketangkasan domba di wilayah Cikajang. Cek jadwal sebelum datang.</p>
+            <p>Lokasi: Desa Cikandang, Cikajang</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Lapangan+Domba+Cikajang+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL BUDAYA: BATIK -->
+    <section class="halaman" id="budaya-batik">
+      <a class="kembali" href="#budaya">&larr; Kembali ke Budaya</a>
+      <h2 class="judul">Batik Garutan</h2>
+      <div class="foto besar"><i style="background-image:url(Budaya/batgar.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Batik Garutan memiliki ciri khas pada warna dan motifnya. Warna-warna yang digunakan cenderung lembut dengan motif yang terinspirasi dari alam sekitar dan budaya Sunda.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Batik Garutan" src="https://www.google.com/maps?q=Batik+Garutan&amp;output=embed"></iframe>
+      <h3 class="bagian">Rekomendasi Tempat Batik</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Sentra Batik Paledang</span>
+            <i style="background-image:url(Budaya/paledang.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Sentra Batik Paledang</h4>
+            <p>Kawasan sentra Batik Garutan yang dikembangkan sebagai destinasi wisata.</p>
+            <p>Lokasi: Kampung Paledang, Kota Kulon, Garut Kota</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Sentra+Batik+Paledang+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Batik Tulis Garutan KJ</span>
+            <i style="background-image:url(Budaya/garutanKJ.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Batik Tulis Garutan KJ</h4>
+            <p>Usaha batik tulis Garutan.</p>
+            <p>Lokasi: Jl. Pasundan No. 1435, RT 02 / RW 16, Kel. Kota Kulon, Kec. Garut Kota, Kabupaten Garut (44112).</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Batik+Tulis+Garutan+KJ" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Batik Abaz</span>
+            <i style="background-image:url(Budaya/abaz.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Batik Abaz</h4>
+            <p>Toko grosir Batik Garutan.</p>
+            <p>Lokasi: Jl. Otista No. 50, Garut</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Batik+Abaz+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL BUDAYA: SENI SUNDA -->
+    <section class="halaman" id="budaya-seni-sunda">
+      <a class="kembali" href="#budaya">&larr; Kembali ke Budaya</a>
+      <h2 class="judul">Seni Tradisional Sunda</h2>
+      <div class="foto besar"><i style="background-image:url(Budaya/senitradi.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Seni tradisional Sunda seperti tari Jaipong, degung, dan wayang golek masih hidup dan dilestarikan oleh masyarakat Garut. Kesenian ini menjadi identitas budaya yang kuat.</p>
+
+        
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Seni Sunda" src="https://www.google.com/maps?q=Seni+Tradisional+Sunda+Garut&amp;output=embed"></iframe>
+      <h3 class="bagian">Kesenian Khas Garut</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Surak Ibra</span>
+            <i style="background-image:url(Budaya/surak.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Surak Ibra</h4>
+            <p>Kesenian arak-arakan yang meriah, disebut juga Boboyongan.</p>
+            <p>Lokasi: Desa Cinunuk, Wanaraja</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Surak+Ibra+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Lais</span>
+            <i style="background-image:url(Budaya/lais.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Lais</h4>
+            <p>Atraksi akrobatik di atas tali yang diiringi musik tradisional.</p>
+            <p>Lokasi: Sukawening</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Lais+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Badeng</span>
+            <i style="background-image:url(Budaya/badeng.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Badeng</h4>
+            <p>Kesenian musik tradisional bernuansa Islami.</p>
+            <p>Lokasi: Desa Sanding, Malangbong</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Badeng+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Hadro</span>
+            <i style="background-image:url(Budaya/hadroh.jpg)"></i>
+          </div>
+          <span class="no">4</span>
+          <div class="tempat-teks">
+            <h4>Hadro</h4>
+            <p>Kesenian tradisional yang memadukan tabuhan, nyanyian, dan gerak.</p>
+            <p>Lokasi: Desa Bojong, Bungbulang</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Hadro+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAFTAR SEJARAH -->
+    <section class="halaman" id="sejarah">
+      <h2 class="judul">Sejarah</h2>
+      <p class="sub">Jejak masa lalu Garut dari masa ke masa</p>
+
+      <!-- PETA DI ATAS KARTU -->
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Sejarah Garut" src="https://www.google.com/maps?q=situs+sejarah+Garut&amp;output=embed" style="margin-bottom: 30px;"></iframe>
+
+      <div class="grid">
+        <a class="kartu" href="#sejarah-cangkuang">
+          <div class="foto"><i style="background-image:url(Sejarah/candicak.jpg)"></i></div>
+          <div class="teks"><h3>Candi Cangkuang</h3><p>Candi Hindu peninggalan abad ke-8 yang berdiri di tengah danau.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+        <a class="kartu" href="#sejarah-asal-garut">
+          <div class="foto"><i style="background-image:url(Sejarah/front.jpg)"></i></div>
+          <div class="teks"><h3>Asal Usul Nama Garut</h3><p>Kisah di balik nama Garut dan perkembangan daerahnya.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+        <a class="kartu" href="#sejarah-kolonial">
+          <div class="foto"><i style="background-image:url(Sejarah/asalusul.jpg)"></i></div>
+          <div class="teks"><h3>Garut Masa Kolonial</h3><p>Garut pada masa kolonial yang dikenal sebagai kota peristirahatan.</p><span class="baca">Baca cerita &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- DETAIL SEJARAH: CANGKUANG -->
+    <section class="halaman" id="sejarah-cangkuang">
+      <a class="kembali" href="#sejarah">&larr; Kembali ke Sejarah</a>
+      <h2 class="judul">Candi Cangkuang</h2>
+      <div class="foto besar"><i style="background-image:url(Sejarah/candicak.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Candi Cangkuang adalah candi Hindu peninggalan abad ke-8 yang terletak di tengah Situ Cangkuang. Candi ini ditemukan kembali pada tahun 1966 dan menjadi salah satu situs bersejarah penting di Garut.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Candi Cangkuang" src="https://www.google.com/maps?q=Candi+Cangkuang&amp;output=embed"></iframe>
+      <h3 class="bagian">Tempat di Sekitar Candi Cangkuang</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Candi Cangkuang</span>
+            <i style="background-image:url(Sejarah/candicak.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Candi Cangkuang</h4>
+            <p>Candi Hindu di pulau kecil di tengah Situ Cangkuang.</p>
+            <p>Lokasi: Cangkuang, Leles</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Candi+Cangkuang+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Kampung Pulo</span>
+            <i style="background-image:url(Sejarah/pulo.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Kampung Pulo</h4>
+            <p>Kampung adat di kawasan Situ Cangkuang yang masih memegang tradisi leluhur.</p>
+            <p>Lokasi: Cangkuang, Leles</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Kampung+Pulo+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Situ Bagendit</span>
+            <i style="background-image:url(Sejarah/BAGENDIT.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Situ Bagendit</h4>
+            <p>Danau yang sudah menjadi tujuan wisata sejak masa kolonial.</p>
+            <p>Lokasi: Banyuresmi</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Situ+Bagendit+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- DETAIL SEJARAH: ASAL GARUT -->
+<section class="halaman asal-garut" id="sejarah-asal-garut">
+  <a class="kembali" href="#sejarah">&larr; Kembali ke Sejarah</a>
+  <h2 class="judul">Asal Usul Nama Garut</h2>
+
+  <article class="cerita">
+    <h3>Sejarah Garut</h3>
+
+    <h4>Awalnya Kabupaten Limbangan</h4>
+    <p>Sejarah Garut berawal dari Kabupaten Limbangan. Pada tahun 1811, Daendels membubarkan kabupaten ini karena produksi kopi dari Limbangan menurun sampai titik terendah, dan bupatinya menolak perintah menanam nila (indigo). Kemudian pada 16 Februari 1813, Raffles mengeluarkan surat keputusan untuk membentuk kembali Kabupaten Limbangan, dengan ibu kota di Suci.</p>
+    <p>Suci dinilai terlalu sempit untuk menjadi ibu kota kabupaten. Karena itu Bupati Limbangan, Adipati Adiwijaya, membentuk panitia untuk mencari lokasi yang lebih cocok. Cimurah yang sempat ditemukan ternyata sulit mendapatkan air bersih, sehingga pencarian dilanjutkan ke arah barat Suci. Di sana ditemukan tempat yang subur, memiliki mata air yang mengalir ke Sungai Cimanuk, dan dikelilingi gunung-gunung seperti Gunung Cikuray, Papandayan, Guntur, Galunggung, Talaga Bodas, dan Karacak.</p>
+
+    <h4>&ldquo;Kakarut&rdquo; Menjadi &ldquo;Garut&rdquo;</h4>
+    <p>Di lokasi itu terdapat mata air berupa telaga kecil yang tertutup semak belukar berduri (marantha). Saat rombongan panitia membuka lahan, tangan salah seorang anggota panitia tergores duri sampai berdarah. Dalam bahasa Sunda, tergores itu disebut <em>kakarut</em>.</p>
+    <p>Seorang Eropa yang ikut dalam rombongan bertanya mengapa tangannya berdarah. Ketika dijawab &ldquo;kakarut&rdquo;, ia menirukan kata itu dengan pelafalan yang kurang fasih sehingga terdengar seperti &ldquo;gagarut&rdquo;. Sejak saat itu tanaman berduri tersebut dinamai <strong>Ki Garut</strong>, telaganya dinamai <strong>Ci Garut</strong>, dan daerah di sekitarnya dikenal dengan nama <strong>Garut</strong>.</p>
+
+    <h4>Garut Menjadi Ibu Kota</h4>
+    <p>Nama Garut kemudian direstui Bupati Adipati Adiwijaya sebagai ibu kota Kabupaten Limbangan. Pada 15 September 1813 dilakukan peletakan batu pertama pembangunan sarana ibu kota, seperti tempat tinggal, pendopo, kantor asisten residen, masjid, dan alun-alun. Setelah pembangunan selesai, ibu kota Kabupaten Limbangan pindah dari Suci ke Garut sekitar tahun 1821.</p>
+    <p>Nama kabupatennya sendiri baru resmi berubah belakangan. Berdasarkan Surat Keputusan Gubernur Jenderal Nomor 60 tanggal 7 Mei 1913, nama Kabupaten Limbangan diganti menjadi Kabupaten Garut, berlaku mulai 1 Juli 1913. Sampai sekarang, Hari Jadi Garut diperingati setiap 16 Februari, mengikuti tanggal pembentukan kembali kabupaten ini pada tahun 1813.</p>
+
+    <h4>Garis Waktu</h4>
+    <ul class="garis-waktu">
+      <li><strong>1811</strong> &mdash; Kabupaten Limbangan dibubarkan oleh Daendels.</li>
+      <li><strong>16 Februari 1813</strong> &mdash; Kabupaten Limbangan dibentuk kembali oleh Raffles, beribu kota di Suci. Tanggal ini kini diperingati sebagai Hari Jadi Garut.</li>
+      <li><strong>1813</strong> &mdash; Panitia Bupati Adipati Adiwijaya menemukan Ci Garut; peristiwa &ldquo;kakarut&rdquo; melahirkan nama Garut.</li>
+      <li><strong>15 September 1813</strong> &mdash; Peletakan batu pertama pendopo, masjid, alun-alun, dan sarana ibu kota lainnya.</li>
+      <li><strong>Sekitar 1821</strong> &mdash; Ibu kota pindah dari Suci ke Garut.</li>
+      <li><strong>1 Juli 1913</strong> &mdash; Nama Kabupaten Limbangan resmi diganti menjadi Kabupaten Garut.</li>
+    </ul>
+  </article>
+
+  <h3 class="bagian">Garut Dulu vs Sekarang</h3>
+
+  <div class="banding-foto">
+    <h4>Alun-alun Garut</h4>
+    <div class="pasangan-foto">
+      <figure>
+        <img src="https://traveltype.app/poi-images/a931eea3-5739-4b6b-97df-ac9c318dcdce.webp" alt="Alun-alun Garut pada masa kolonial" loading="lazy">
+        <figcaption>Dulu<small>Kartu pos masa kolonial, &ldquo;Aloon-Aloon Garoet&rdquo;</small></figcaption>
+      </figure>
+      <figure>
+        <img src="Sejarah/alunalun.jpg" alt="Alun-alun Garut sekarang" loading="lazy">
+        <figcaption>Sekarang<small>Alun-alun Garut masa kini</small></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="banding-foto">
+    <h4>Situ Bagendit</h4>
+    <div class="pasangan-foto">
+      <figure>
+        <img src="https://steemitimages.com/p/qjrE4yyfw5pEPvDbJDzhdNXM7mjt1tbr2kM3X28F6SraZenAcZzSeDDiYeCMnJ5UV5SrdcMyDj6Tf9hpEBLABMuzZ4C4U9z1xeuL1LoT55jZWUxvbkZSypD4?mode=fit&amp;format=match&amp;width=640" alt="Situ Bagendit pada tahun 1910" loading="lazy">
+        <figcaption>Dulu<small>Situ Bagendit tahun 1910</small></figcaption>
+      </figure>
+      <figure>
+        <img src="Sejarah/BAGENDIT.jpg" alt="Situ Bagendit sekarang" loading="lazy">
+        <figcaption>Sekarang<small>Situ Bagendit masa kini</small></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="banding-foto">
+    <h4>Cipanas</h4>
+    <div class="pasangan-foto">
+      <figure>
+        <img src="https://bandungbergerak.id/cdn/1/2/0/6/4/resor_cipanas_sekitar_tahun_1910_840x576.jpg" alt="Resor Cipanas Garut sekitar tahun 1910" loading="lazy">
+        <figcaption>Dulu<small>Resor Cipanas sekitar tahun 1910</small></figcaption>
+      </figure>
+      <figure>
+        <img src="Pemandian/cipanas.jpg" alt="Cipanas Garut sekarang" loading="lazy">
+        <figcaption>Sekarang<small>Pemandian air panas Cipanas masa kini</small></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <p class="sumber-foto">Sumber sejarah: <a href="https://www.garutkab.go.id/page/sejarah-singkat" target="_blank" rel="noopener">Sejarah Singkat Kabupaten Garut &mdash; garutkab.go.id</a></p>
+</section>
+
+    <!-- DETAIL SEJARAH: KOLONIAL -->
+    <section class="halaman" id="sejarah-kolonial">
+      <a class="kembali" href="#sejarah">&larr; Kembali ke Sejarah</a>
+      <h2 class="judul">Garut Masa Kolonial</h2>
+      <div class="foto besar"><i style="background-image:url(Sejarah/asalusul.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Pada masa kolonial Belanda, Garut dikenal sebagai kota peristirahatan karena udaranya yang sejuk. Banyak bangunan peninggalan kolonial yang masih berdiri hingga sekarang.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Garut Kolonial" src="https://www.google.com/maps?q=Garut+Kota&amp;output=embed"></iframe>
+      <h3 class="bagian">Peninggalan Masa Kolonial</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Babancong</span>
+            <i style="background-image:url('Sejarah/babancong.jpg')"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Babancong</h4>
+            <p>Bangunan panggung kecil bersejarah dari masa kolonial di kawasan Alun-alun.</p>
+            <p>Lokasi: Alun-alun Garut, Garut Kota</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Babancong+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Stasiun Cibatu</span>
+            <i style="background-image:url(Sejarah/st\ cibatu.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Stasiun Cibatu</h4>
+            <p>Stasiun warisan masa Belanda yang masih aktif.</p>
+            <p>Lokasi: Cibatu</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Stasiun+Cibatu+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Gran Hotel Ngamplang</span>
+            <i style="background-image:url(Sejarah/grand.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Gran Hotel Ngamplang</h4>
+            <p>Lokasi hotel peristirahatan terkenal pada masa kolonial di perbukitan sejuk.</p>
+            <p>Lokasi: Ngamplang, Cilawu</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Gran+Hotel+Ngamplang+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+
+
+    <!-- isi grid pariwisata -->
+    <!-- PEMANDIAN AIR PANAS -->
+    <section class="halaman" id="wisata-pemandian">
+      <a class="kembali" href="#wisata">&larr; Kembali ke Wisata</a>
+      <h2 class="judul">Pemandian Air Panas di Garut</h2>
+      <div class="foto">
+            <img src="Pemandian/cipanas.jpg"> </div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Garut dikenal sebagai salah satu daerah dengan banyak pemandian air panas alami karena berada di kawasan pegunungan vulkanik yang kaya akan energi panas bumi. Panas dari dalam bumi memanaskan air tanah hingga muncul sebagai mata air panas di permukaan. Keunikan ini menjadikan Garut memiliki daya tarik wisata yang istimewa, mulai dari Cipanas hingga Darajat, tempat pengunjung dapat menikmati hangatnya air alami di tengah udara pegunungan yang sejuk.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Pemandian Air Panas di Garut" src="https://www.google.com/maps?q=pemandian+air+panas+Garut&amp;output=embed"></iframe>
+      <h3 class="bagian">Top 10 Pemandian Air Panas di Garut</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Sabda Alam</span>
+            <i style="background-image:url(Pemandian/sabda\ alam.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Sabda Alam</h4>
+            <p>Pemandian air panas dengan wahana permainan air, kolam ombak, dan seluncuran yang cocok untuk liburan keluarga.</p>
+            <p>Alamat: Rancabango, Tarogong Kaler</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/place/Taman+Air+Sabda+Alam/@-7.1813994,107.8723777,17z" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Darajat Pass</span>
+            <i style="background-image:url(Pemandian/darajatpass.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Darajat Pass</h4>
+            <p>Menawarkan kolam air panas, wahana air, dan pemandangan perbukitan dengan udara sejuk.</p>
+            <p>Alamat: Karyamekar, Pasirwangi</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/place/Darajat+Pass/@-7.2177777,107.7425071,17z" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Kampung Sumber Alam</span>
+            <i style="background-image:url(Pemandian/sumberalam.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Kampung Sumber Alam</h4>
+            <p>Resort bernuansa perkampungan Sunda dengan suasana asri dan fasilitas air panas untuk relaksasi.</p>
+            <p>Alamat: Jalan Raya Cipanas, Tarogong Kaler</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/place/Kampung+Sumber+Alam+Garut/@-7.1784857,107.8700998,17z" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Nagara Hot Spring Experience</span>
+            <i style="background-image:url(Pemandian/nagara.jpg)"></i>
+          </div>
+          <span class="no">4</span>
+          <div class="tempat-teks">
+            <h4>Nagara Hot Spring Experience</h4>
+            <p>Tempat berendam dengan konsep modern yang menawarkan pengalaman menikmati air panas dalam suasana nyaman.</p>
+            <p>Alamat: Jalan Raya Cipanas, Rancabango</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/place/Nagara+Hot+Spring+Experience/@-7.1779558,107.8682045,17z" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Hanjuang Hot Spring by Tirtagangga</span>
+            <i style="background-image:url(Pemandian/tirtagangga.jpg)"></i>
+          </div>
+          <span class="no">5</span>
+          <div class="tempat-teks">
+            <h4>Hanjuang Hot Spring by Tirtagangga</h4>
+            <p>Pilihan pemandian air panas dengan kolam rendam di kawasan wisata Cipanas.</p>
+            <p>Alamat: Rancabango, Tarogong Kaler</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/place/Hanjuang+Hot+Spring+by+Tirtagangga/@-7.1781031,107.868337,17z" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Kolam Terapi Air Hangat</span>
+            <i style="background-image:url(Pemandian/terapihangat.jpg)"></i>
+          </div>
+          <span class="no">6</span>
+          <div class="tempat-teks">
+            <h4>Kolam Terapi Air Hangat</h4>
+            <p>Nikmati sensasi berendam di kolam air hangat alami sambil menikmati panorama pegunungan Papandayan dan udara sejuk khas dataran tinggi.</p>
+            <p>Alamat: Kawasan Gunung Papandayan, Cisurupan, Garut</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kolam+Terapi+Air+Hangat" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Swimming Pool Purbasari</span>
+            <i style="background-image:url(Pemandian/purbasari.jpg)"></i>
+          </div>
+          <span class="no">7</span>
+          <div class="tempat-teks">
+            <h4>Swimming Pool Purbasari</h4>
+            <p>Kolam renang keluarga di kawasan Cipanas yang dikenal sebagai pilihan untuk berenang dan menikmati air hangat.</p>
+            <p>Alamat: Jalan Raya Cipanas, Rancabango</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Swimming+Pool+Purbasari" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Danau Dariza Resort-Hotel</span>
+            <i style="background-image:url(Pemandian/dariza.jpg)"></i>
+          </div>
+          <span class="no">8</span>
+          <div class="tempat-teks">
+            <h4>Danau Dariza Resort-Hotel</h4>
+            <p>Resort bertema arsitektur Nusantara dengan danau buatan serta fasilitas kolam untuk rekreasi keluarga.</p>
+            <p>Alamat: Kawasan Cipanas, Tarogong Kaler</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Danau+Dariza+Resort-Hotel" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Surya Alam Hotel And Resort</span>
+            <i style="background-image:url(Pemandian/surya.jpg)"></i>
+          </div>
+          <span class="no">9</span>
+          <div class="tempat-teks">
+            <h4>Surya Alam Hotel And Resort</h4>
+            <p>Tempat menginap dan berwisata dengan fasilitas kolam di kawasan sumber air panas Garut.</p>
+            <p>Alamat: Jalan Raya Cipanas, Cimanganten</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Surya+Alam+Hotel+And+Resort" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Pemandian Air Panas Kawah Talaga Bodas</span>
+            <i style="background-image:url(Pemandian/talaga.jpg)"></i>
+          </div>
+          <span class="no">10</span>
+          <div class="tempat-teks">
+            <h4>Pemandian Air Panas Kawah Talaga Bodas</h4>
+            <p>Pemandian air panas alami di kawasan kawah vulkanik dengan suasana alam yang eksotis. Pengunjung dapat menikmati kolam rendam air panas sambil merasakan kesejukan udara pegunungan dan keunikan panorama kawah.</p>
+            <p>Alamat: Desa Sukamenak, Wanaraja, Garut</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pemandian+Air+Panas+Kawah+Talaga+Bodas" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISATA: GUNUNG -->
+    <section class="halaman" id="wisata-gunung">
+      <a class="kembali" href="#wisata">&larr; Kembali ke Wisata</a>
+      <h2 class="judul">Gunung-gunung di Garut</h2>
+      <div class="foto besar"><i style="background-image:url(Gunung/gunung.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Garut dikenal sebagai daerah yang dikelilingi pegunungan indah dengan pesona alam yang beragam, mulai dari Gunung Cikuray yang megah, Gunung Papandayan dengan kawah dan Hutan Matinya, hingga Gunung Guntur yang menawarkan panorama menakjubkan. Setiap gunung memiliki keunikan tersendiri, mulai dari hutan hijau, padang edelweiss, kawah vulkanik, hingga pemandangan lautan awan dari puncaknya. Keindahan pegunungan ini menjadikan Garut sebagai destinasi favorit bagi para pendaki, pecinta alam, dan wisatawan yang ingin menikmati kesejukan serta keindahan alam Jawa Barat.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Gunung-gunung di Garut" src="https://www.google.com/maps?q=gunung+Garut&amp;output=embed"></iframe>
+      <h3 class="bagian">Top 10 Gunung di Garut</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Gunung Cikuray</span>
+            <i style="background-image:url(Gunung/cikuray.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Gunung Cikuray</h4>
+            <p>Gunung tertinggi di Garut yang terkenal dengan jalur pendakian menantang dan panorama lautan awan dari puncaknya.</p>
+            <p>Lokasi: 2.821 mdpl, Cilawu dan sekitarnya</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Gunung+Cikuray" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Gunung Papandayan</span>
+            <i style="background-image:url(Gunung/papandayan.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Gunung Papandayan</h4>
+            <p>Gunung vulkanik dengan kawah belerang, Hutan Mati, dan padang edelweiss yang menjadi daya tarik wisata alam.</p>
+            <p>Lokasi: 2.665 mdpl, Cisurupan</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Gunung+Papandayan" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Gunung Guntur</span>
+            <i style="background-image:url(Gunung/guntur.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Gunung Guntur</h4>
+            <p>Dikenal dengan lereng terbuka, jalur pendakian yang menantang, dan panorama alam Garut dari ketinggian.</p>
+            <p>Lokasi: 2.249 mdpl, Tarogong Kaler</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Gunung+Guntur" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Gunung Sagara</span>
+            <i style="background-image:url(Gunung/sagara.jpg)"></i>
+          </div>
+          <span class="no">4</span>
+          <div class="tempat-teks">
+            <h4>Gunung Sagara</h4>
+            <p>Kawasan pegunungan dengan tutupan hutan dan suasana sejuk yang menarik bagi pencinta alam.</p>
+            <p>Lokasi: 1.813 mdpl, Kawasan Garut</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Gunung+Sagara" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Gunung Putri</span>
+            <i style="background-image:url(Gunung/putri.jpg)"></i>
+          </div>
+          <span class="no">5</span>
+          <div class="tempat-teks">
+            <h4>Gunung Putri</h4>
+            <p>Nama gunung yang tercantum dalam daftar pegunungan Garut, dengan lokasi dan karakter jalur yang perlu dipastikan sebelum dijadikan rekomendasi pendakian.</p>
+            <p>Lokasi: 2.132 mdpl, Sucinaraja</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Gunung+Putri+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISATA: CURUG -->
+    <section class="halaman" id="wisata-curug">
+      <a class="kembali" href="#wisata">&larr; Kembali ke Wisata</a>
+      <h2 class="judul">Curug di Garut</h2>
+      <div class="foto besar"><i style="background-image:url(Curug/curug.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Garut memiliki banyak curug (air terjun) yang tersebar di berbagai kecamatan. Udara yang sejuk dan pemandangan hijau menjadi daya tarik utama. Beberapa curug bahkan memiliki legenda dan cerita rakyat yang diwariskan secara turun-temurun.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Curug di Garut" src="https://www.google.com/maps?q=curug+Garut&amp;output=embed"></iframe>
+      <h3 class="bagian">Top 6 Curug di Garut</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Curug Sanghyang Taraje</span>
+            <i style="background-image:url(Curug/taraje.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Curug Sanghyang Taraje</h4>
+            <p>Air terjun megah dengan dua aliran yang berdampingan, menyerupai tangga raksasa di tengah lembah hijau. Namanya memiliki makna tangga dalam bahasa Sunda.</p>
+            <p>Lokasi: Pakenjeng, Kecamatan Pamulihan</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Curug+Sanghyang+Taraje" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Curug Orok</span>
+            <i style="background-image:url(Curug/orok.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Curug Orok</h4>
+            <p>Curug populer dengan aliran air yang jatuh dari tebing tinggi dan dikelilingi pepohonan hijau. Suasananya sejuk dan cocok untuk menikmati wisata alam.</p>
+            <p>Lokasi: Desa Cikandang, Kecamatan Cikajang</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Curug+Orok+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Curug Rahong</span>
+            <i style="background-image:url(Curug/rahong.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Curug Rahong</h4>
+            <p>Air terjun dengan formasi batuan alami yang unik dan suasana pedesaan yang asri. Tempat ini menarik bagi pencinta fotografi dan petualangan alam.</p>
+            <p>Lokasi: Desa Cibitung, Kecamatan Cikajang</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Curug+Rahong+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Curug Jagapati</span>
+            <i style="background-image:url(Curug/jagapati.jpg)"></i>
+          </div>
+          <span class="no">4</span>
+          <div class="tempat-teks">
+            <h4>Curug Jagapati</h4>
+            <p>Memiliki aliran air bertingkat yang mengalir melewati bebatuan alami. Lanskapnya yang hijau membuat curug ini menarik untuk wisata dan fotografi alam.</p>
+            <p>Lokasi: Desa Neglasari, Kecamatan Cisompet</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Curug+Jagapati+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Curug Cibadak</span>
+            <i style="background-image:url(Curug/cibadak.jpg)"></i>
+          </div>
+          <span class="no">5</span>
+          <div class="tempat-teks">
+            <h4>Curug Cibadak</h4>
+            <p>Air terjun yang dikenal dengan alirannya yang besar dan tebing tinggi. Keindahan alam sekitarnya memberikan pengalaman wisata yang menyegarkan.</p>
+            <p>Lokasi: Desa Cisangkal, Kecamatan Cihurip</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Curug+Cibadak+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Curug Leuwi Tonjong</span>
+            <i style="background-image:url(Curug/leuwitonjong.jpg)"></i>
+          </div>
+          <span class="no">6</span>
+          <div class="tempat-teks">
+            <h4>Curug Leuwi Tonjong</h4>
+            <p>Wisata alam dengan aliran sungai jernih yang diapit tebing batu tinggi. Bentuk tebingnya menciptakan pemandangan unik yang berbeda dari curug pada umumnya.</p>
+            <p>Lokasi: Kecamatan Cihurip</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Leuwi+Tonjong+Garut" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISATA: PANTAI -->
+    <section class="halaman" id="wisata-pantai">
+      <a class="kembali" href="#wisata">&larr; Kembali ke Wisata</a>
+      <h2 class="judul">Pantai &amp; Laut Garut Selatan</h2>
+      <div class="foto besar"><i style="background-image:url(Pantai/sheba.jpg)"></i></div>
+      <article class="cerita">
+        <h3>Cerita</h3>
+        <p>Pantai-pantai di Garut Selatan menawarkan pesona ombak Samudra Hindia yang gagah. Beberapa pantai terkenal seperti Pantai Santolo, Pantai Sayang Heulang, dan Pantai Rancabuaya. Selain menikmati pemandangan, pengunjung juga bisa menikmati kuliner seafood segar.</p>
+      </article>
+      <h3 class="bagian">Lokasi di Peta</h3>
+      <iframe class="peta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Pantai &amp; Laut Garut Selatan" src="https://www.google.com/maps?q=pantai+Garut+selatan&amp;output=embed"></iframe>
+      <h3 class="bagian">Top 5 Pantai di Garut Selatan</h3>
+      <div class="rekom">
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Pantai Santolo</span>
+            <i style="background-image:url(Pantai/santolo.jpg)"></i>
+          </div>
+          <span class="no">1</span>
+          <div class="tempat-teks">
+            <h4>Pantai Santolo</h4>
+            <p>Pantai dengan pasir putih dan ombak yang cukup tenang. Terdapat pula pulau kecil yang bisa dikunjungi.</p>
+            <p>Lokasi: Kecamatan Cikelet</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Pantai+Santolo" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Pantai Sayang Heulang</span>
+            <i style="background-image:url(Pantai/sayangheulang.jpg)"></i>
+          </div>
+          <span class="no">2</span>
+          <div class="tempat-teks">
+            <h4>Pantai Sayang Heulang</h4>
+            <p>Pantai dengan formasi batu karang yang indah dan air laut yang jernih. Cocok untuk bersantai.</p>
+            <p>Lokasi: Kecamatan Pameungpeuk</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Pantai+Sayang+Heulang" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Pantai Rancabuaya</span>
+            <i style="background-image:url(Pantai/rancabuaya.jpg)"></i>
+          </div>
+          <span class="no">3</span>
+          <div class="tempat-teks">
+            <h4>Pantai Rancabuaya</h4>
+            <p>Pantai dengan tebing-tebing tinggi dan pemandangan laut lepas yang menakjubkan.</p>
+            <p>Lokasi: Kecamatan Caringin</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Pantai+Rancabuaya" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Pantai Cijeruk Indah</span>
+            <i style="background-image:url(Pantai/cijeruk.jpg)"></i>
+          </div>
+          <span class="no">4</span>
+          <div class="tempat-teks">
+            <h4>Pantai Cijeruk Indah</h4>
+            <p>Pantai yang masih alami dengan pasir hitam dan ombak yang cocok untuk berselancar.</p>
+            <p>Lokasi: Kecamatan Cibalong</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/search/?api=1&amp;query=Pantai+Cijeruk+Indah" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="tempat">
+          <div class="tempat-foto">
+            <span>Foto Pantai Sodong Lalay</span>
+            <i style="background-image:url(Pantai/sodonglalay.jpg)"></i>
+          </div>
+          <span class="no">5</span>
+          <div class="tempat-teks">
+            <h4>Sodong Lalay</h4>
+            <p>Pantai yang yang di sukai kalangan muda yang senang dengan kata aesthetic, karena keindahan bangunan kotak kosong di bukit yang menagarah ke laut</p>
+            <p>Lokasi: Kecamatan Mekermukti</p>
+            <a class="tombol-peta" href="https://www.google.com/maps/place/Pantai+Sodong+Lalay/@-7.5526358,107.5348419,17z/data=!3m1!4b1!4m6!3m5!1s0x2e6624f86d7ebdb1:0x261212f66631222f!8m2!3d-7.5526358!4d107.5374168!16s%2Fg%2F11c44qtwhz?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Ikon Peta" class="icon-small"> Buka di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button id="keAtas" title="Kembali ke atas">&uarr;</button>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('form-trip');
+      var hasil = document.getElementById('ft-hasil');
+
+      form.addEventListener('change', function (e) {
+        hasil.hidden = true;
+        if (e.target.name !== 'jenis') return;
+        form.querySelectorAll('.ft-pilihan').forEach(function (grup) {
+          var aktif = grup.dataset.jenis === e.target.value;
+          grup.hidden = !aktif;
+          grup.disabled = !aktif;
+          if (!aktif) grup.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = new FormData(form);
+        hasil.textContent = 'Ringkasan rencana trip Anda:\n' +
+          'Nama: ' + d.get('nama') + '\n' +
+          'Asal: ' + d.get('asal') + '\n' +
+          'No. Telepon: ' + d.get('telepon') + '\n' +
+          'Lama trip: ' + d.get('hari') + ' hari\n' +
+          'Penginapan: ' + d.get('jenis') + ' - ' + d.get('penginapan') + '\n' +
+          'Guide: ' + d.get('guide') + '\n' +
+          'Mobil penjemputan: ' + d.get('jemput');
+        hasil.hidden = false;
+      });
+    })();
+  </script>
+
+</body>
+</html>
